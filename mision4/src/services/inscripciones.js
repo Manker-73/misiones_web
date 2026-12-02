@@ -15,7 +15,7 @@ async function peticion(ruta, opciones) {
     throw new Error("No se pudo conectar con el servidor. ¿Está arrancada la API (npm run api)?");
   }
 
-  // ⚠️ fetch NO rechaza con 4xx/5xx: hay que comprobarlo a mano
+  // fetch NO rechaza con 4xx/5xx: hay que comprobarlo a mano
   if (!respuesta.ok) {
     throw new Error(`El servidor respondió con un error (${respuesta.status}). Inténtalo de nuevo.`);
   }
