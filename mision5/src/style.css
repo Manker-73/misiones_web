@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
-/* Modo oscuro por clase: .dark en <html> (oscuro por defecto, botón para claro) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* ── Tipografía ─────────────────────────────── */
+  /* Tipografía */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* ── Neutros: "ink" (tema oscuro) y "paper" (tema claro) ── */
+  /* Neutros */
   --color-ink-950: oklch(14% 0.02 265);
   --color-ink-900: oklch(19% 0.025 265);
   --color-ink-800: oklch(26% 0.03 265);
@@ -23,7 +22,7 @@
   --color-paper-200: oklch(90% 0.015 90);
   --color-paper-300: oklch(84% 0.02 90);
 
-  /* ── Colores de pegatina del cubo (esquema estándar) ── */
+  /* Colores del cubo */
   --color-cube-white: oklch(97% 0 0);
   --color-cube-yellow: oklch(88% 0.17 95);
   --color-cube-red: oklch(60% 0.22 27);
@@ -31,22 +30,21 @@
   --color-cube-blue: oklch(55% 0.19 260);
   --color-cube-green: oklch(68% 0.18 150);
 
-  /* ── Formas ─────────────────────────────────── */
-  --radius-pip: 2px;            /* pegatinas del logo → rounded-pip */
-  --radius-sticker: 0.375rem;   /* pegatinas del cubo → rounded-sticker */
-  --aspect-bar: 2 / 1;          /* pieza vendada de dos pegatinas → aspect-bar */
+  /* Formas */
+  --radius-pip: 2px;
+  --radius-sticker: 0.375rem;
+  --aspect-bar: 2 / 1;
 
-  /* ── Espaciado: ritmo vertical de las secciones → py-section / md:py-section-lg ── */
+  /* Espaciado */
   --spacing-section: 4rem;
   --spacing-section-lg: 6rem;
 
-  /* ── Sombras ────────────────────────────────── */
+  /* Sombras */
   --shadow-cube: 0 25px 50px -12px oklch(55% 0.19 260 / 0.25);
 
-  /* ── Escalonado de animaciones → stagger-1, stagger-2… ── */
+  /* Animaciones */
   --stagger-step: 60ms;
 
-  /* ── Animaciones (BONUS: registradas como utilidades) ── */
   --animate-fade-up: fade-up 0.6s ease-out both;
   --animate-sticker-pop: sticker-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 
@@ -60,13 +58,11 @@
   }
 }
 
-/* Retraso escalonado: stagger-N = N × --stagger-step */
 @utility stagger-* {
   animation-delay: calc(var(--stagger-step) * --value(integer));
 }
 
 @layer base {
-  /* Scroll suave solo si el usuario no ha pedido reducir el movimiento */
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
