@@ -18,6 +18,14 @@ export function GET(request: NextRequest) {
         return Response.json({ error: `No existe el puzzle "${slug}".` }, { status: 404 });
     }
 
+    // 501 Not Implemented: el puzzle existe, pero el servidor aún no sabe generar su scramble
+    if (!puzzle.scramble) {
+        return Response.json(
+            { error: `Todavía no hay generador de scrambles para ${puzzle.nombre}.` },
+            { status: 501 }
+        );
+    }
+
     // 200 OK (es el estado por defecto de Response.json)
-    return Response.json({ puzzle: puzzle.slug, scramble: generarScramble(puzzle) });
+    return Response.json({ puzzle: puzzle.slug, scramble: generarScramble(puzzle.scramble) });
 }

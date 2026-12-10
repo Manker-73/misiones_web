@@ -8,62 +8,58 @@ export const PUZZLES: readonly Puzzle[] = [
     {
         slug: '2x2',
         nombre: '2x2x2 Cube',
-        eventoWca: '222',
         descripcion: 'El cubo de bolsillo: solo esquinas, ideal para empezar.',
-        caras: [['R'], ['U'], ['F']],
-        sufijos: SUFIJOS_CUBO,
-        longitudScramble: 10,
-        colorAcento: 'bg-cube-yellow'
+        colorAcento: 'bg-cube-yellow',
+        eventoWca: '222',
+        scramble: { caras: [['R'], ['U'], ['F']], sufijos: SUFIJOS_CUBO, longitud: 10 }
     },
     {
         slug: '3x3',
         nombre: '3x3x3 Cube',
-        eventoWca: '333',
         descripcion: 'El cubo de Rubik clásico y la prueba estrella de la WCA.',
-        caras: [['R', 'L'], ['U', 'D'], ['F', 'B']],
-        sufijos: SUFIJOS_CUBO,
-        longitudScramble: 20,
-        colorAcento: 'bg-cube-red'
+        colorAcento: 'bg-cube-red',
+        eventoWca: '333',
+        scramble: { caras: [['R', 'L'], ['U', 'D'], ['F', 'B']], sufijos: SUFIJOS_CUBO, longitud: 20 }
     },
     {
         slug: '4x4',
         nombre: '4x4x4 Cube',
-        eventoWca: '444',
         descripcion: 'Sin centros fijos: hay que reducirlo a un 3x3 y resolver paridades.',
-        caras: [['R', 'L', 'Rw'], ['U', 'D', 'Uw'], ['F', 'B', 'Fw']],
-        sufijos: SUFIJOS_CUBO,
-        longitudScramble: 40,
-        colorAcento: 'bg-cube-blue'
+        colorAcento: 'bg-cube-blue',
+        eventoWca: '444',
+        scramble: {
+            caras: [['R', 'L', 'Rw'], ['U', 'D', 'Uw'], ['F', 'B', 'Fw']],
+            sufijos: SUFIJOS_CUBO,
+            longitud: 40
+        }
     },
     {
         slug: '5x5',
         nombre: '5x5x5 Cube',
-        eventoWca: '555',
         descripcion: 'Centros fijos otra vez, pero muchas más piezas que emparejar.',
-        caras: [['R', 'L', 'Rw', 'Lw'], ['U', 'D', 'Uw', 'Dw'], ['F', 'B', 'Fw', 'Bw']],
-        sufijos: SUFIJOS_CUBO,
-        longitudScramble: 60,
-        colorAcento: 'bg-cube-green'
+        colorAcento: 'bg-cube-green',
+        eventoWca: '555',
+        scramble: {
+            caras: [['R', 'L', 'Rw', 'Lw'], ['U', 'D', 'Uw', 'Dw'], ['F', 'B', 'Fw', 'Bw']],
+            sufijos: SUFIJOS_CUBO,
+            longitud: 60
+        }
     },
     {
         slug: 'pyraminx',
         nombre: 'Pyraminx',
-        eventoWca: 'pyram',
         descripcion: 'Tetraedro de cuatro caras: se gira en tercios de vuelta.',
-        caras: [['U'], ['L'], ['R'], ['B']],
-        sufijos: SUFIJOS_PUNTA,
-        longitudScramble: 10,
-        colorAcento: 'bg-cube-orange'
+        colorAcento: 'bg-cube-orange',
+        eventoWca: 'pyram',
+        scramble: { caras: [['U'], ['L'], ['R'], ['B']], sufijos: SUFIJOS_PUNTA, longitud: 10 }
     },
     {
         slug: 'skewb',
         nombre: 'Skewb',
-        eventoWca: 'skewb',
         descripcion: 'Un cubo que gira en diagonal, alrededor de sus esquinas.',
-        caras: [['R'], ['L'], ['U'], ['B']],
-        sufijos: SUFIJOS_PUNTA,
-        longitudScramble: 9,
-        colorAcento: 'bg-cube-white'
+        colorAcento: 'bg-cube-white',
+        eventoWca: 'skewb',
+        scramble: { caras: [['R'], ['L'], ['U'], ['B']], sufijos: SUFIJOS_PUNTA, longitud: 9 }
     }
 ];
 

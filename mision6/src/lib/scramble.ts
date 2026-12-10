@@ -1,5 +1,5 @@
 // src/lib/scramble.ts
-import type { Puzzle } from '@/types';
+import type { ConfigScramble } from '@/types';
 
 interface Movimiento {
     cara: string;
@@ -23,12 +23,12 @@ const esValido = (candidato: Movimiento, previos: Movimiento[]): boolean => {
 };
 
 // Scramble por movimientos aleatorios (no es un estado aleatorio como los oficiales de la WCA)
-export const generarScramble = (puzzle: Puzzle): string => {
+export const generarScramble = (config: ConfigScramble): string => {
     const movimientos: Movimiento[] = [];
 
-    while (movimientos.length < puzzle.longitudScramble) {
-        const eje = Math.floor(Math.random() * puzzle.caras.length);
-        const candidato: Movimiento = { cara: elegir(puzzle.caras[eje]), eje };
+    while (movimientos.length < config.longitud) {
+        const eje = Math.floor(Math.random() * config.caras.length);
+        const candidato: Movimiento = { cara: elegir(config.caras[eje]), eje };
 
         if (esValido(candidato, movimientos)) {
             movimientos.push(candidato);
@@ -36,6 +36,6 @@ export const generarScramble = (puzzle: Puzzle): string => {
     }
 
     return movimientos
-        .map((movimiento) => movimiento.cara + elegir(puzzle.sufijos))
+        .map((movimiento) => movimiento.cara + elegir(config.sufijos))
         .join(' ');
 };
