@@ -60,6 +60,34 @@ export const PUZZLES: readonly Puzzle[] = [
         colorAcento: 'bg-cube-white',
         eventoWca: 'skewb',
         scramble: { caras: [['R'], ['L'], ['U'], ['B']], sufijos: SUFIJOS_PUNTA, longitud: 9 }
+    },
+    {
+        // Sin scramble: la "/" solo es posible según la forma actual, habría que simular el puzzle
+        slug: 'square-1',
+        nombre: 'Square-1',
+        descripcion: 'Cambia de forma al girar: antes de resolverlo hay que devolverlo a cubo.',
+        colorAcento: 'bg-cube-yellow',
+        eventoWca: 'sq1'
+    },
+    {
+        // Sin scramble: su notación oficial (R++ D-- ... U') no sigue el esquema cara + sufijo
+        slug: 'megaminx',
+        nombre: 'Megaminx',
+        descripcion: 'Dodecaedro de 12 caras: se resuelve como un 3x3, pero con muchas más piezas.',
+        colorAcento: 'bg-cube-green',
+        eventoWca: 'minx'
+    },
+    {
+        // Sin eventoWca: aún no es prueba oficial. Caras opuestas (sus giros conmutan): U-D, F-B, R-BL, L-BR
+        slug: 'fto',
+        nombre: 'FTO',
+        descripcion: 'Face-Turning Octahedron: un octaedro cuyas 8 caras giran en tercios de vuelta.',
+        colorAcento: 'bg-cube-red',
+        scramble: {
+            caras: [['U', 'D'], ['F', 'B'], ['R', 'BL'], ['L', 'BR']],
+            sufijos: SUFIJOS_PUNTA,
+            longitud: 30
+        }
     }
 ];
 

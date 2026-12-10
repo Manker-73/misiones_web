@@ -1,6 +1,6 @@
 // src/types.ts
 
-export type CodigoEventoWCA = '222' | '333' | '444' | '555' | 'pyram' | 'skewb';
+export type CodigoEventoWCA = '222' | '333' | '444' | '555' | 'pyram' | 'skewb' | 'sq1' | 'minx';
 
 export type TipoRecord = 'single' | 'average';
 
